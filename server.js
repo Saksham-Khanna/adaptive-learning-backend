@@ -14,10 +14,10 @@ const app = express();
 
 // ✅ Middleware (must come BEFORE routes)
 app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || origin.startsWith('http://localhost')) callback(null, true);
-    else callback(new Error('Not allowed by CORS'));
-  },
+  origin: [
+    "http://localhost:3000",
+    "https://adaptive-learning-frontend.vercel.app"
+  ],
   credentials: true
 }));
 app.use(express.json());
